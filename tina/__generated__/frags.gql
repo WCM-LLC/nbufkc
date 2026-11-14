@@ -31,12 +31,24 @@ fragment HomeParts on Home {
     primaryCtaHref
     secondaryCtaLabel
     secondaryCtaHref
-    image
+    scriptLine
+    images {
+      __typename
+      src
+      alt
+    }
+    badgeText
+    stripText
   }
   mission {
     __typename
+    kicker
     heading
     body
+    image
+    imageAlt
+    buttonLabel
+    buttonHref
   }
   actionCards {
     __typename
@@ -44,24 +56,38 @@ fragment HomeParts on Home {
     description
     href
     ctaLabel
+    icon
   }
   ourWork {
     __typename
+    kicker
     heading
     intro
     focusAreas {
       __typename
       title
       description
+      image
+      imageAlt
+      href
     }
   }
   upcomingForum {
     __typename
+    kicker
+    scriptLine
     heading
     body
+    backgroundImage
+  }
+  latestUpdates {
+    __typename
+    kicker
+    heading
   }
   contactCta {
     __typename
+    scriptLine
     heading
     body
   }

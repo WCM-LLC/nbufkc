@@ -28,6 +28,7 @@ export default async function HomePage() {
         title: u.title,
         date: u.date,
         excerpt: u.excerpt ?? null,
+        coverImage: u.coverImage ?? null,
       }))}
     />
   );

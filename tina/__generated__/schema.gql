@@ -178,6 +178,11 @@ type SiteSettingsConnection implements Connection {
   edges: [SiteSettingsConnectionEdges]
 }
 
+type HomeHeroImages {
+  src: String
+  alt: String
+}
+
 type HomeHero {
   heading: String
   subheading: String
@@ -185,12 +190,20 @@ type HomeHero {
   primaryCtaHref: String
   secondaryCtaLabel: String
   secondaryCtaHref: String
-  image: String
+  scriptLine: String
+  images: [HomeHeroImages]
+  badgeText: String
+  stripText: String
 }
 
 type HomeMission {
+  kicker: String
   heading: String
   body: JSON
+  image: String
+  imageAlt: String
+  buttonLabel: String
+  buttonHref: String
 }
 
 type HomeActionCards {
@@ -198,25 +211,39 @@ type HomeActionCards {
   description: String
   href: String
   ctaLabel: String
+  icon: String
 }
 
 type HomeOurWorkFocusAreas {
   title: String
   description: String
+  image: String
+  imageAlt: String
+  href: String
 }
 
 type HomeOurWork {
+  kicker: String
   heading: String
   intro: String
   focusAreas: [HomeOurWorkFocusAreas]
 }
 
 type HomeUpcomingForum {
+  kicker: String
+  scriptLine: String
   heading: String
   body: String
+  backgroundImage: String
+}
+
+type HomeLatestUpdates {
+  kicker: String
+  heading: String
 }
 
 type HomeContactCta {
+  scriptLine: String
   heading: String
   body: String
 }
@@ -227,10 +254,16 @@ type Home implements Node & Document {
   actionCards: [HomeActionCards]
   ourWork: HomeOurWork
   upcomingForum: HomeUpcomingForum
+  latestUpdates: HomeLatestUpdates
   contactCta: HomeContactCta
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input HomeHeroImagesFilter {
+  src: ImageFilter
+  alt: StringFilter
 }
 
 input HomeHeroFilter {
@@ -240,7 +273,10 @@ input HomeHeroFilter {
   primaryCtaHref: StringFilter
   secondaryCtaLabel: StringFilter
   secondaryCtaHref: StringFilter
-  image: ImageFilter
+  scriptLine: StringFilter
+  images: HomeHeroImagesFilter
+  badgeText: StringFilter
+  stripText: StringFilter
 }
 
 input RichTextFilter {
@@ -250,8 +286,13 @@ input RichTextFilter {
 }
 
 input HomeMissionFilter {
+  kicker: StringFilter
   heading: StringFilter
   body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  buttonLabel: StringFilter
+  buttonHref: StringFilter
 }
 
 input HomeActionCardsFilter {
@@ -259,25 +300,39 @@ input HomeActionCardsFilter {
   description: StringFilter
   href: StringFilter
   ctaLabel: StringFilter
+  icon: StringFilter
 }
 
 input HomeOurWorkFocusAreasFilter {
   title: StringFilter
   description: StringFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  href: StringFilter
 }
 
 input HomeOurWorkFilter {
+  kicker: StringFilter
   heading: StringFilter
   intro: StringFilter
   focusAreas: HomeOurWorkFocusAreasFilter
 }
 
 input HomeUpcomingForumFilter {
+  kicker: StringFilter
+  scriptLine: StringFilter
   heading: StringFilter
   body: StringFilter
+  backgroundImage: ImageFilter
+}
+
+input HomeLatestUpdatesFilter {
+  kicker: StringFilter
+  heading: StringFilter
 }
 
 input HomeContactCtaFilter {
+  scriptLine: StringFilter
   heading: StringFilter
   body: StringFilter
 }
@@ -288,6 +343,7 @@ input HomeFilter {
   actionCards: HomeActionCardsFilter
   ourWork: HomeOurWorkFilter
   upcomingForum: HomeUpcomingForumFilter
+  latestUpdates: HomeLatestUpdatesFilter
   contactCta: HomeContactCtaFilter
 }
 
@@ -586,6 +642,11 @@ input SiteSettingsMutation {
   donationLink: String
 }
 
+input HomeHeroImagesMutation {
+  src: String
+  alt: String
+}
+
 input HomeHeroMutation {
   heading: String
   subheading: String
@@ -593,12 +654,20 @@ input HomeHeroMutation {
   primaryCtaHref: String
   secondaryCtaLabel: String
   secondaryCtaHref: String
-  image: String
+  scriptLine: String
+  images: [HomeHeroImagesMutation]
+  badgeText: String
+  stripText: String
 }
 
 input HomeMissionMutation {
+  kicker: String
   heading: String
   body: JSON
+  image: String
+  imageAlt: String
+  buttonLabel: String
+  buttonHref: String
 }
 
 input HomeActionCardsMutation {
@@ -606,25 +675,39 @@ input HomeActionCardsMutation {
   description: String
   href: String
   ctaLabel: String
+  icon: String
 }
 
 input HomeOurWorkFocusAreasMutation {
   title: String
   description: String
+  image: String
+  imageAlt: String
+  href: String
 }
 
 input HomeOurWorkMutation {
+  kicker: String
   heading: String
   intro: String
   focusAreas: [HomeOurWorkFocusAreasMutation]
 }
 
 input HomeUpcomingForumMutation {
+  kicker: String
+  scriptLine: String
   heading: String
   body: String
+  backgroundImage: String
+}
+
+input HomeLatestUpdatesMutation {
+  kicker: String
+  heading: String
 }
 
 input HomeContactCtaMutation {
+  scriptLine: String
   heading: String
   body: String
 }
@@ -635,6 +718,7 @@ input HomeMutation {
   actionCards: [HomeActionCardsMutation]
   ourWork: HomeOurWorkMutation
   upcomingForum: HomeUpcomingForumMutation
+  latestUpdates: HomeLatestUpdatesMutation
   contactCta: HomeContactCtaMutation
 }
 

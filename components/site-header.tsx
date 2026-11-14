@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { HiMenu, HiX } from "react-icons/hi";
+import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { NAV_LINKS } from "@/lib/site";
 import type { SiteSettingsQuery } from "@/tina/__generated__/types";
 
@@ -33,7 +34,41 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b-4 border-brand-green bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[#e7dfd1] bg-nbuf-paper/95 backdrop-blur">
+      {/* Top bar: address + socials (from Site Settings) */}
+      <div className="bg-nbuf-black text-[12px] tracking-[0.08em] text-[#e9e2d4]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 font-heading sm:px-6">
+          <span>
+            {[settings.address?.line1, settings.address?.line2]
+              .filter(Boolean)
+              .join(", ")}
+          </span>
+          <span className="flex items-center gap-4">
+            {settings.social?.facebook && (
+              <a
+                href={settings.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NBUF-KC on Facebook"
+                className="hover:text-nbuf-green-accent"
+              >
+                <FaFacebook size={15} />
+              </a>
+            )}
+            {settings.social?.instagram && (
+              <a
+                href={settings.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NBUF-KC on Instagram"
+                className="hover:text-nbuf-green-accent"
+              >
+                <FaInstagram size={15} />
+              </a>
+            )}
+          </span>
+        </div>
+      </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link
           href="/"
@@ -49,12 +84,18 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
               priority
             />
           ) : (
-            <span aria-hidden className="text-2xl">
+            <svg
+              aria-hidden="true"
+              width="40"
+              height="40"
+              viewBox="0 0 40 40"
+              className="shrink-0"
+            >
               {/* [LOGO] placeholder mark — Pan-African colors */}
-              <span className="text-brand-red">●</span>
-              <span className="text-brand-black">●</span>
-              <span className="text-brand-green">●</span>
-            </span>
+              <rect x="4" y="6" width="9" height="28" fill="#B3261E" />
+              <rect x="15.5" y="6" width="9" height="28" fill="#1D1A16" />
+              <rect x="27" y="6" width="9" height="28" fill="#1F6B3A" />
+            </svg>
           )}
           <span className="max-w-[12rem] sm:max-w-none">
             {settings.orgName}
@@ -69,11 +110,15 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`rounded-md px-3 py-2 text-sm font-semibold transition-colors hover:bg-brand-green-light ${
-                    isActive(link.href)
-                      ? "text-brand-green-dark underline decoration-brand-gold decoration-2 underline-offset-8"
-                      : "text-brand-black"
-                  }`}
+                  className={
+                    link.href === "/contact"
+                      ? "ml-2 bg-nbuf-red px-5 py-3 font-heading text-[13px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-nbuf-red-dark"
+                      : `px-3 py-2 font-heading text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors hover:text-nbuf-red ${
+                          isActive(link.href)
+                            ? "text-nbuf-red underline decoration-2 underline-offset-8"
+                            : "text-nbuf-ink"
+                        }`
+                  }
                 >
                   {link.label}
                 </Link>
@@ -100,7 +145,7 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
         <nav
           id="mobile-menu"
           aria-label="Primary"
-          className="border-t border-neutral-200 bg-white md:hidden"
+          className="border-t border-[#e7dfd1] bg-nbuf-paper md:hidden"
         >
           <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
             {NAV_LINKS.map((link) => (
@@ -108,10 +153,10 @@ export default function SiteHeader({ settings }: { settings: Settings }) {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`block rounded-md px-3 py-3 text-base font-semibold ${
+                  className={`block px-3 py-3 font-heading text-sm font-semibold uppercase tracking-[0.12em] ${
                     isActive(link.href)
-                      ? "bg-brand-green-light text-brand-green-dark"
-                      : "text-brand-black"
+                      ? "bg-nbuf-cream text-nbuf-red"
+                      : "text-nbuf-ink"
                   }`}
                 >
                   {link.label}

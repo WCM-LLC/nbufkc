@@ -25,7 +25,21 @@
   --color-brand-black: #161616;
   --color-brand-cream: #fbf8f2;
 
+  /* Homepage redesign palette (red, black, green on warm cream) */
+  --color-nbuf-red: #b3261e;
+  --color-nbuf-red-dark: #8e1c16;
+  --color-nbuf-green: #1f6b3a;
+  --color-nbuf-green-accent: #6cc08a;
+  --color-nbuf-black: #141312;
+  --color-nbuf-ink: #1d1a16;
+  --color-nbuf-paper: #fbf8f2;
+  --color-nbuf-cream: #f6f0e6;
+  --color-nbuf-mute: #5e564c;
+
   /* Fonts (wired to next/font CSS variables in app/layout.tsx) */
+  --font-serif: var(--font-serif-face), Georgia, serif;
+  --font-script: var(--font-script-face), cursive;
+  --font-text: var(--font-text-face), Georgia, serif;
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-heading-face), var(--font-body), ui-sans-serif, sans-serif;
 }
