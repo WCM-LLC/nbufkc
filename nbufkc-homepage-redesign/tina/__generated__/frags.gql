@@ -1,0 +1,162 @@
+fragment SiteSettingsParts on SiteSettings {
+  __typename
+  orgName
+  tagline
+  logo
+  address {
+    __typename
+    line1
+    line2
+    mapEmbedUrl
+  }
+  email
+  phone
+  hours
+  nextForumDate
+  social {
+    __typename
+    facebook
+    instagram
+  }
+  donationLink
+}
+
+fragment HomeParts on Home {
+  __typename
+  hero {
+    __typename
+    heading
+    subheading
+    primaryCtaLabel
+    primaryCtaHref
+    secondaryCtaLabel
+    secondaryCtaHref
+    scriptLine
+    images {
+      __typename
+      src
+      alt
+    }
+    badgeText
+    stripText
+  }
+  mission {
+    __typename
+    kicker
+    heading
+    body
+    image
+    imageAlt
+    buttonLabel
+    buttonHref
+  }
+  actionCards {
+    __typename
+    title
+    description
+    href
+    ctaLabel
+    icon
+  }
+  ourWork {
+    __typename
+    kicker
+    heading
+    intro
+    focusAreas {
+      __typename
+      title
+      description
+      image
+      imageAlt
+      href
+    }
+  }
+  upcomingForum {
+    __typename
+    kicker
+    scriptLine
+    heading
+    body
+    backgroundImage
+  }
+  latestUpdates {
+    __typename
+    kicker
+    heading
+  }
+  contactCta {
+    __typename
+    scriptLine
+    heading
+    body
+  }
+}
+
+fragment AboutParts on About {
+  __typename
+  hero {
+    __typename
+    heading
+    subheading
+  }
+  mission {
+    __typename
+    heading
+    body
+  }
+  vision {
+    __typename
+    heading
+    body
+  }
+  history {
+    __typename
+    heading
+    body
+  }
+  whatWeDo {
+    __typename
+    heading
+    body
+    items {
+      __typename
+      title
+      description
+    }
+  }
+  leadership {
+    __typename
+    name
+    role
+    photo
+    bio
+  }
+}
+
+fragment PartnerParts on Partner {
+  __typename
+  name
+  blurb
+  url
+  order
+}
+
+fragment ResourceParts on Resource {
+  __typename
+  title
+  description
+  file
+  type
+  order
+}
+
+fragment UpdateParts on Update {
+  __typename
+  title
+  date
+  draft
+  excerpt
+  coverImage
+  body
+}
