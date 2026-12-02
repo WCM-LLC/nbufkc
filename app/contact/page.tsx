@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
 import client from "@/tina/__generated__/client";
 import ContactForm from "@/components/contact-form";
-import { container } from "@/lib/ui";
+import PageBanner from "@/components/page-banner";
+import h from "@/components/home-content.module.css";
+import p from "@/components/pages.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -11,127 +12,172 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const icon = (d: React.ReactNode) => (
+  <svg
+    width="32"
+    height="32"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    {d}
+  </svg>
+);
+
 export default async function ContactPage() {
   const settings = (
     await client.queries.siteSettings({ relativePath: "index.json" })
   ).data.siteSettings;
 
-  const addressQuery = encodeURIComponent(
+  const addressText =
     [settings.address?.line1, settings.address?.line2]
       .filter(Boolean)
-      .join(", ") || "7714 Prospect Ave, Kansas City, MO",
-  );
+      .join(", ") || "7714 Prospect Ave, Kansas City, MO";
+  const addressQuery = encodeURIComponent(addressText);
   const mapSrc =
     settings.address?.mapEmbedUrl ||
     `https://www.google.com/maps?q=${addressQuery}&output=embed`;
+  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${addressQuery}`;
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${addressQuery}`;
 
   return (
-    <div className={`${container} py-16`}>
-      <header className="max-w-2xl">
-        <h1 className="text-4xl font-extrabold text-brand-black">Contact Us</h1>
-        <p className="mt-3 text-lg text-neutral-700">
-          Questions, ideas, or want to get involved? Send us a message or visit
-          us in person.
-        </p>
-      </header>
+    <div className={`${h.page} -mb-16`}>
+      <PageBanner
+        banner={settings.contactPage}
+        crumb="Contact"
+        fallbackHeading="Contact Us"
+      />
 
-      <div className="mt-10 grid gap-12 lg:grid-cols-2">
-        {/* Left: details + map */}
-        <div>
-          <h2 className="text-2xl font-bold text-brand-green-dark">Visit</h2>
-          <address className="mt-3 space-y-1 not-italic text-neutral-800">
-            {settings.address?.line1 && <div>{settings.address.line1}</div>}
-            {settings.address?.line2 && <div>{settings.address.line2}</div>}
-          </address>
+      {/* Visit / Call / Email tiles (from Site Settings) */}
+      <section className={p.tiles3} aria-label="Ways to reach us">
+        <a
+          className={`${p.tile3} ${p.cRed}`}
+          href={mapsLink}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {icon(
+            <>
+              <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </>,
+          )}
+          <b>Visit</b>
+          <span>
+            {settings.address?.line1}
+            {settings.address?.line2 && (
+              <>
+                <br />
+                {settings.address.line2}
+              </>
+            )}
+          </span>
+        </a>
+        {settings.phone ? (
+          <a
+            className={`${p.tile3} ${p.cBlack}`}
+            href={`tel:${settings.phone}`}
+          >
+            {icon(
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
+            )}
+            <b>Call</b>
+            <span>{settings.phone}</span>
+          </a>
+        ) : (
+          <div className={`${p.tile3} ${p.cBlack}`} />
+        )}
+        {settings.email ? (
+          <a
+            className={`${p.tile3} ${p.cGreen}`}
+            href={`mailto:${settings.email}`}
+          >
+            {icon(
+              <>
+                <rect x="3" y="5" width="18" height="14" rx="1" />
+                <path d="M3 7l9 6 9-6" />
+              </>,
+            )}
+            <b>Email</b>
+            <span>{settings.email}</span>
+          </a>
+        ) : (
+          <div className={`${p.tile3} ${p.cGreen}`} />
+        )}
+      </section>
 
-          <dl className="mt-6 space-y-3 text-neutral-800">
-            {settings.phone && (
-              <div>
-                <dt className="text-sm font-semibold uppercase text-neutral-500">
-                  Phone
-                </dt>
-                <dd>
-                  <a
-                    href={`tel:${settings.phone}`}
-                    className="text-brand-green-dark hover:underline"
-                  >
-                    {settings.phone}
-                  </a>
-                </dd>
-              </div>
-            )}
-            {settings.email && (
-              <div>
-                <dt className="text-sm font-semibold uppercase text-neutral-500">
-                  Email
-                </dt>
-                <dd>
-                  <a
-                    href={`mailto:${settings.email}`}
-                    className="text-brand-green-dark hover:underline"
-                  >
-                    {settings.email}
-                  </a>
-                </dd>
-              </div>
-            )}
-            {settings.hours && (
-              <div>
-                <dt className="text-sm font-semibold uppercase text-neutral-500">
-                  Hours
-                </dt>
-                <dd>{settings.hours}</dd>
-              </div>
-            )}
-          </dl>
-
-          <div className="mt-6 flex items-center gap-4">
-            {settings.social?.facebook && (
-              <a
-                href={settings.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NBUF-KC on Facebook"
-                className="text-brand-green-dark hover:text-brand-green"
-              >
-                <FaFacebook size={26} />
-              </a>
-            )}
-            {settings.social?.instagram && (
-              <a
-                href={settings.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NBUF-KC on Instagram"
-                className="text-brand-green-dark hover:text-brand-green"
-              >
-                <FaInstagram size={26} />
-              </a>
-            )}
+      <section className={p.sec}>
+        <div className={`${h.wrap} ${p.cgrid}`}>
+          <div className={p.formcard}>
+            <p className={h.kicker}>Send a Message</p>
+            <h2>
+              We&apos;d love to <span className={p.formAccent}>hear</span> from
+              you
+            </h2>
+            <p className={p.formSub}>
+              Fill out the form and someone from NBUF-KC will get back to you.
+            </p>
+            <ContactForm />
           </div>
 
-          <div className="mt-8 overflow-hidden rounded-xl border border-neutral-200">
-            <iframe
-              title="Map to NBUF-KC office"
-              src={mapSrc}
-              width="100%"
-              height="320"
-              style={{ border: 0 }}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+          <div>
+            <h3 className={p.sideTitle}>Find Us</h3>
+            <div className={p.map}>
+              <iframe
+                title="Map to NBUF-KC"
+                src={mapSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              {settings.address?.line1 && (
+                <div className={p.pin}>
+                  <b>NBUF-KC</b>
+                  {settings.address.line1}
+                </div>
+              )}
+            </div>
+            <a
+              className={p.dirs}
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions →
+            </a>
+
+            {(settings.hours || settings.nextForumDate) && (
+              <div className={p.hours}>
+                <h3 className={p.sideTitle}>Hours</h3>
+                <dl>
+                  {settings.hours && (
+                    <>
+                      <dt>Office</dt>
+                      <dd>{settings.hours}</dd>
+                    </>
+                  )}
+                  {settings.nextForumDate && (
+                    <>
+                      <dt>Forum</dt>
+                      <dd>Next: {settings.nextForumDate}</dd>
+                    </>
+                  )}
+                </dl>
+              </div>
+            )}
+
+            <div className={p.forumbox}>
+              <p className={p.forumKicker}>Every Month · Free</p>
+              <p className={p.forumBig}>Liberation Forum</p>
+              <p>Free and open to the public. Everyone is welcome.</p>
+            </div>
           </div>
         </div>
-
-        {/* Right: form */}
-        <div>
-          <h2 className="text-2xl font-bold text-brand-green-dark">
-            Send a Message
-          </h2>
-          <ContactForm />
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

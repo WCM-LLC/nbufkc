@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { btnPrimary } from "@/lib/ui";
+import h from "./home-content.module.css";
+import p from "./pages.module.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -55,18 +56,15 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div
-        role="status"
-        className="mt-4 rounded-xl border border-brand-green bg-brand-green-light p-6 text-brand-green-dark"
-      >
-        <p className="font-semibold">Thank you — your message has been sent.</p>
-        <p className="mt-1 text-sm">We&apos;ll be in touch soon.</p>
+      <div role="status" className={p.success}>
+        <p>Thank you — your message has been sent.</p>
+        <p>We&apos;ll be in touch soon.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-4 space-y-5">
+    <form onSubmit={onSubmit} noValidate>
       <Field
         id="name"
         label="Name"
@@ -82,13 +80,10 @@ export default function ContactForm() {
         autoComplete="email"
         required
       />
-      <div>
-        <label
-          htmlFor="message"
-          className="block font-semibold text-brand-black"
-        >
+      <div className={p.field}>
+        <label htmlFor="message">
           Message{" "}
-          <span aria-hidden className="text-brand-red">
+          <span aria-hidden className={p.req}>
             *
           </span>
         </label>
@@ -100,17 +95,16 @@ export default function ContactForm() {
           aria-required="true"
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "message-error" : undefined}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand-green"
         />
         {fieldErrors.message && (
-          <p id="message-error" className="mt-1 text-sm text-brand-red">
+          <p id="message-error" className={p.fieldError}>
             {fieldErrors.message}
           </p>
         )}
       </div>
 
       {/* Honeypot: hidden from users, catches bots */}
-      <div className="hidden" aria-hidden>
+      <div className={p.honeypot} aria-hidden>
         <label htmlFor="company">Company</label>
         <input
           id="company"
@@ -122,10 +116,7 @@ export default function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p
-          role="alert"
-          className="rounded-lg bg-red-50 p-3 text-sm text-brand-red-dark"
-        >
+        <p role="alert" className={p.formError}>
           {errorMsg}
         </p>
       )}
@@ -133,10 +124,13 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className={btnPrimary}
+        className={`${h.btn} ${h.btnRed} ${p.submit}`}
       >
         {status === "submitting" ? "Sending…" : "Send Message"}
       </button>
+      <p className={p.privacy}>
+        We only use your information to respond to your message.
+      </p>
     </form>
   );
 }
@@ -157,11 +151,11 @@ function Field({
   autoComplete?: string;
 }) {
   return (
-    <div>
-      <label htmlFor={id} className="block font-semibold text-brand-black">
+    <div className={p.field}>
+      <label htmlFor={id}>
         {label}{" "}
         {required && (
-          <span aria-hidden className="text-brand-red">
+          <span aria-hidden className={p.req}>
             *
           </span>
         )}
@@ -175,10 +169,9 @@ function Field({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 focus:border-brand-green"
       />
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm text-brand-red">
+        <p id={`${id}-error`} className={p.fieldError}>
           {error}
         </p>
       )}

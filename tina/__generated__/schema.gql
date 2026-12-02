@@ -113,6 +113,34 @@ type SiteSettingsSocial {
   instagram: String
 }
 
+type SiteSettingsUpdatesPage {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+type SiteSettingsPartnersPage {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+type SiteSettingsResourcesPage {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+type SiteSettingsContactPage {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
 type SiteSettings implements Node & Document {
   orgName: String!
   tagline: String
@@ -124,6 +152,10 @@ type SiteSettings implements Node & Document {
   nextForumDate: String
   social: SiteSettingsSocial
   donationLink: String
+  updatesPage: SiteSettingsUpdatesPage
+  partnersPage: SiteSettingsPartnersPage
+  resourcesPage: SiteSettingsResourcesPage
+  contactPage: SiteSettingsContactPage
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
@@ -154,6 +186,34 @@ input SiteSettingsSocialFilter {
   instagram: StringFilter
 }
 
+input SiteSettingsUpdatesPageFilter {
+  scriptLine: StringFilter
+  heading: StringFilter
+  subheading: StringFilter
+  bannerImage: ImageFilter
+}
+
+input SiteSettingsPartnersPageFilter {
+  scriptLine: StringFilter
+  heading: StringFilter
+  subheading: StringFilter
+  bannerImage: ImageFilter
+}
+
+input SiteSettingsResourcesPageFilter {
+  scriptLine: StringFilter
+  heading: StringFilter
+  subheading: StringFilter
+  bannerImage: ImageFilter
+}
+
+input SiteSettingsContactPageFilter {
+  scriptLine: StringFilter
+  heading: StringFilter
+  subheading: StringFilter
+  bannerImage: ImageFilter
+}
+
 input SiteSettingsFilter {
   orgName: StringFilter
   tagline: StringFilter
@@ -165,6 +225,10 @@ input SiteSettingsFilter {
   nextForumDate: StringFilter
   social: SiteSettingsSocialFilter
   donationLink: StringFilter
+  updatesPage: SiteSettingsUpdatesPageFilter
+  partnersPage: SiteSettingsPartnersPageFilter
+  resourcesPage: SiteSettingsResourcesPageFilter
+  contactPage: SiteSettingsContactPageFilter
 }
 
 type SiteSettingsConnectionEdges {
@@ -358,35 +422,70 @@ type HomeConnection implements Connection {
   edges: [HomeConnectionEdges]
 }
 
+type AboutHeroImages {
+  src: String
+  alt: String
+}
+
 type AboutHero {
+  scriptLine: String
   heading: String
   subheading: String
+  images: [AboutHeroImages]
+}
+
+type AboutFacts {
+  value: String
+  label: String
 }
 
 type AboutMission {
+  kicker: String
   heading: String
   body: JSON
 }
 
 type AboutVision {
+  kicker: String
   heading: String
   body: JSON
 }
 
+type AboutHistoryTimeline {
+  year: String
+  title: String
+  description: String
+}
+
 type AboutHistory {
+  kicker: String
   heading: String
+  accentWord: String
   body: JSON
+  image: String
+  imageAlt: String
+  timeline: [AboutHistoryTimeline]
 }
 
 type AboutWhatWeDoItems {
   title: String
   description: String
+  image: String
+  href: String
+  linkLabel: String
 }
 
 type AboutWhatWeDo {
+  kicker: String
   heading: String
   body: JSON
   items: [AboutWhatWeDoItems]
+}
+
+type AboutLeadershipIntro {
+  kicker: String
+  heading: String
+  intro: String
 }
 
 type AboutLeadership {
@@ -396,47 +495,91 @@ type AboutLeadership {
   bio: String
 }
 
+type AboutContactCta {
+  scriptLine: String
+  heading: String
+  body: String
+}
+
 type About implements Node & Document {
   hero: AboutHero
+  facts: [AboutFacts]
   mission: AboutMission
   vision: AboutVision
   history: AboutHistory
   whatWeDo: AboutWhatWeDo
+  leadershipIntro: AboutLeadershipIntro
   leadership: [AboutLeadership]
+  contactCta: AboutContactCta
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
 }
 
+input AboutHeroImagesFilter {
+  src: ImageFilter
+  alt: StringFilter
+}
+
 input AboutHeroFilter {
+  scriptLine: StringFilter
   heading: StringFilter
   subheading: StringFilter
+  images: AboutHeroImagesFilter
+}
+
+input AboutFactsFilter {
+  value: StringFilter
+  label: StringFilter
 }
 
 input AboutMissionFilter {
+  kicker: StringFilter
   heading: StringFilter
   body: RichTextFilter
 }
 
 input AboutVisionFilter {
+  kicker: StringFilter
   heading: StringFilter
   body: RichTextFilter
 }
 
+input AboutHistoryTimelineFilter {
+  year: StringFilter
+  title: StringFilter
+  description: StringFilter
+}
+
 input AboutHistoryFilter {
+  kicker: StringFilter
   heading: StringFilter
+  accentWord: StringFilter
   body: RichTextFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  timeline: AboutHistoryTimelineFilter
 }
 
 input AboutWhatWeDoItemsFilter {
   title: StringFilter
   description: StringFilter
+  image: ImageFilter
+  href: StringFilter
+  linkLabel: StringFilter
 }
 
 input AboutWhatWeDoFilter {
+  kicker: StringFilter
   heading: StringFilter
   body: RichTextFilter
   items: AboutWhatWeDoItemsFilter
+}
+
+input AboutLeadershipIntroFilter {
+  kicker: StringFilter
+  heading: StringFilter
+  intro: StringFilter
 }
 
 input AboutLeadershipFilter {
@@ -446,13 +589,22 @@ input AboutLeadershipFilter {
   bio: StringFilter
 }
 
+input AboutContactCtaFilter {
+  scriptLine: StringFilter
+  heading: StringFilter
+  body: StringFilter
+}
+
 input AboutFilter {
   hero: AboutHeroFilter
+  facts: AboutFactsFilter
   mission: AboutMissionFilter
   vision: AboutVisionFilter
   history: AboutHistoryFilter
   whatWeDo: AboutWhatWeDoFilter
+  leadershipIntro: AboutLeadershipIntroFilter
   leadership: AboutLeadershipFilter
+  contactCta: AboutContactCtaFilter
 }
 
 type AboutConnectionEdges {
@@ -469,6 +621,7 @@ type AboutConnection implements Connection {
 type Partner implements Node & Document {
   name: String!
   blurb: String
+  logo: String
   url: String
   order: Float
   id: ID!
@@ -489,6 +642,7 @@ input NumberFilter {
 input PartnerFilter {
   name: StringFilter
   blurb: StringFilter
+  logo: ImageFilter
   url: StringFilter
   order: NumberFilter
 }
@@ -629,6 +783,34 @@ input SiteSettingsSocialMutation {
   instagram: String
 }
 
+input SiteSettingsUpdatesPageMutation {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+input SiteSettingsPartnersPageMutation {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+input SiteSettingsResourcesPageMutation {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
+input SiteSettingsContactPageMutation {
+  scriptLine: String
+  heading: String
+  subheading: String
+  bannerImage: String
+}
+
 input SiteSettingsMutation {
   orgName: String
   tagline: String
@@ -640,6 +822,10 @@ input SiteSettingsMutation {
   nextForumDate: String
   social: SiteSettingsSocialMutation
   donationLink: String
+  updatesPage: SiteSettingsUpdatesPageMutation
+  partnersPage: SiteSettingsPartnersPageMutation
+  resourcesPage: SiteSettingsResourcesPageMutation
+  contactPage: SiteSettingsContactPageMutation
 }
 
 input HomeHeroImagesMutation {
@@ -722,35 +908,70 @@ input HomeMutation {
   contactCta: HomeContactCtaMutation
 }
 
+input AboutHeroImagesMutation {
+  src: String
+  alt: String
+}
+
 input AboutHeroMutation {
+  scriptLine: String
   heading: String
   subheading: String
+  images: [AboutHeroImagesMutation]
+}
+
+input AboutFactsMutation {
+  value: String
+  label: String
 }
 
 input AboutMissionMutation {
+  kicker: String
   heading: String
   body: JSON
 }
 
 input AboutVisionMutation {
+  kicker: String
   heading: String
   body: JSON
 }
 
+input AboutHistoryTimelineMutation {
+  year: String
+  title: String
+  description: String
+}
+
 input AboutHistoryMutation {
+  kicker: String
   heading: String
+  accentWord: String
   body: JSON
+  image: String
+  imageAlt: String
+  timeline: [AboutHistoryTimelineMutation]
 }
 
 input AboutWhatWeDoItemsMutation {
   title: String
   description: String
+  image: String
+  href: String
+  linkLabel: String
 }
 
 input AboutWhatWeDoMutation {
+  kicker: String
   heading: String
   body: JSON
   items: [AboutWhatWeDoItemsMutation]
+}
+
+input AboutLeadershipIntroMutation {
+  kicker: String
+  heading: String
+  intro: String
 }
 
 input AboutLeadershipMutation {
@@ -760,18 +981,28 @@ input AboutLeadershipMutation {
   bio: String
 }
 
+input AboutContactCtaMutation {
+  scriptLine: String
+  heading: String
+  body: String
+}
+
 input AboutMutation {
   hero: AboutHeroMutation
+  facts: [AboutFactsMutation]
   mission: AboutMissionMutation
   vision: AboutVisionMutation
   history: AboutHistoryMutation
   whatWeDo: AboutWhatWeDoMutation
+  leadershipIntro: AboutLeadershipIntroMutation
   leadership: [AboutLeadershipMutation]
+  contactCta: AboutContactCtaMutation
 }
 
 input PartnerMutation {
   name: String
   blurb: String
+  logo: String
   url: String
   order: Float
 }

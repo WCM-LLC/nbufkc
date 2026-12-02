@@ -19,6 +19,34 @@ fragment SiteSettingsParts on SiteSettings {
     instagram
   }
   donationLink
+  updatesPage {
+    __typename
+    scriptLine
+    heading
+    subheading
+    bannerImage
+  }
+  partnersPage {
+    __typename
+    scriptLine
+    heading
+    subheading
+    bannerImage
+  }
+  resourcesPage {
+    __typename
+    scriptLine
+    heading
+    subheading
+    bannerImage
+  }
+  contactPage {
+    __typename
+    scriptLine
+    heading
+    subheading
+    bannerImage
+  }
 }
 
 fragment HomeParts on Home {
@@ -97,33 +125,66 @@ fragment AboutParts on About {
   __typename
   hero {
     __typename
+    scriptLine
     heading
     subheading
+    images {
+      __typename
+      src
+      alt
+    }
+  }
+  facts {
+    __typename
+    value
+    label
   }
   mission {
     __typename
+    kicker
     heading
     body
   }
   vision {
     __typename
+    kicker
     heading
     body
   }
   history {
     __typename
+    kicker
     heading
+    accentWord
     body
+    image
+    imageAlt
+    timeline {
+      __typename
+      year
+      title
+      description
+    }
   }
   whatWeDo {
     __typename
+    kicker
     heading
     body
     items {
       __typename
       title
       description
+      image
+      href
+      linkLabel
     }
+  }
+  leadershipIntro {
+    __typename
+    kicker
+    heading
+    intro
   }
   leadership {
     __typename
@@ -132,12 +193,19 @@ fragment AboutParts on About {
     photo
     bio
   }
+  contactCta {
+    __typename
+    scriptLine
+    heading
+    body
+  }
 }
 
 fragment PartnerParts on Partner {
   __typename
   name
   blurb
+  logo
   url
   order
 }

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { FaInstagram, FaFacebook } from "react-icons/fa";
-import { HiDocumentText } from "react-icons/hi";
+import Image from "next/image";
 import client from "@/tina/__generated__/client";
-import { container, btnPrimary } from "@/lib/ui";
+import PageBanner from "@/components/page-banner";
+import ResourceList from "@/components/resource-list";
+import GetInvolvedBand from "@/components/get-involved-band";
+import h from "@/components/home-content.module.css";
+import p from "@/components/pages.module.css";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -11,14 +14,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
 };
 
-export default async function ResourcesPage() {
-  const res = await client.queries.resourceConnection();
-  const settings = await client.queries.siteSettings({
-    relativePath: "index.json",
-  });
-  const social = settings.data.siteSettings.social;
+// Background photo for the "Follow NBUF-KC" band (shown in green tint).
+const FOLLOW_PHOTO =
+  "https://images.pexels.com/photos/33636663/pexels-photo-33636663.jpeg?auto=compress&cs=tinysrgb&w=1800";
 
-  const resources = (res.data.resourceConnection.edges ?? [])
+/** Readable handle from a profile URL, e.g. "@nationalblackunitedfront_kc". */
+const handle = (url: string, at = true) => {
+  const last = url.replace(/\/+$/, "").split("/").pop() ?? url;
+  return at ? `@${last}` : url.replace(/^https?:\/\/(www\.)?/, "");
+};
+
+export default async function ResourcesPage() {
+  const [res, settingsRes, homeRes] = await Promise.all([
+    client.queries.resourceConnection(),
+    client.queries.siteSettings({ relativePath: "index.json" }),
+    client.queries.home({ relativePath: "index.json" }),
+  ]);
+  const settings = settingsRes.data.siteSettings;
+  const social = settings.social;
+
+  const items = (res.data.resourceConnection.edges ?? [])
     .map((e) => e?.node)
     .filter((n): n is NonNullable<typeof n> => Boolean(n))
     .sort((a, b) => {
@@ -26,100 +41,117 @@ export default async function ResourcesPage() {
       const bo = b.order ?? 9999;
       if (ao !== bo) return ao - bo;
       return (a.title ?? "").localeCompare(b.title ?? "");
-    });
+    })
+    .map((r) => ({
+      id: r._sys.filename,
+      title: r.title,
+      description: r.description ?? null,
+      file: r.file ?? null,
+      type: r.type ?? null,
+    }));
 
   return (
-    <div className={`${container} py-16`}>
-      <header className="max-w-2xl">
-        <h1 className="text-4xl font-extrabold text-brand-black">Resources</h1>
-        <p className="mt-3 text-lg text-neutral-700">
-          Documents and materials from NBUF-KC. Follow us on social media for
-          the latest.
-        </p>
-      </header>
+    <div className={`${h.page} -mb-16`}>
+      <PageBanner
+        banner={settings.resourcesPage}
+        crumb="Resources"
+        fallbackHeading="Resources"
+      />
 
-      {/* Downloads */}
-      <section className="mt-10">
-        <h2 className="sr-only">Downloads</h2>
-        {resources.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-neutral-300 bg-brand-cream p-8 text-center text-neutral-600">
-            Downloadable resources will appear here soon.
-          </p>
-        ) : (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {resources.map((r) => (
-              <li
-                key={r._sys.filename}
-                className="flex items-start gap-4 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm"
-              >
-                <HiDocumentText
-                  className="mt-1 shrink-0 text-brand-green"
-                  size={28}
-                  aria-hidden
-                />
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-brand-black">
-                    {r.title}
-                  </h3>
-                  {r.type && (
-                    <span className="mt-1 inline-block rounded bg-brand-green-light px-2 py-0.5 text-xs font-semibold uppercase text-brand-green-dark">
-                      {r.type}
-                    </span>
-                  )}
-                  {r.description && (
-                    <p className="mt-2 text-neutral-700">{r.description}</p>
-                  )}
-                  {r.file && (
-                    <a
-                      href={r.file}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-block font-semibold text-brand-red hover:underline"
-                    >
-                      Download / View →
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {/* Social */}
-      <section className="mt-14 rounded-2xl bg-brand-green-light p-8">
-        <h2 className="text-2xl font-bold text-brand-black">Follow NBUF-KC</h2>
-        <p className="mt-2 text-neutral-700">
-          See photos and updates from our events and organizing.
-        </p>
-        <div className="mt-5 flex flex-wrap gap-4">
-          {social?.instagram && (
-            <a
-              href={social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={btnPrimary}
-            >
-              <FaInstagram className="mr-2" aria-hidden /> Instagram
-            </a>
-          )}
-          {social?.facebook && (
-            <a
-              href={social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-full border-2 border-brand-green bg-white px-6 py-3 font-semibold text-brand-green-dark hover:bg-white/70"
-            >
-              <FaFacebook className="mr-2" aria-hidden /> Facebook
-            </a>
-          )}
+      <section className={p.sec}>
+        <div className={h.wrap}>
+          <div className={p.secHead}>
+            <div>
+              <p className={h.kicker}>Downloads</p>
+              <h2 className={h.title}>Materials &amp; reading</h2>
+            </div>
+            <p>
+              Flyers, documents, and recommended reading — free to download,
+              print, and share.
+            </p>
+          </div>
+          <ResourceList items={items} />
         </div>
-        {/*
-          Note: a live Instagram *feed* embed requires a third-party widget or the
-          Instagram API. We link to the profile above. To embed a specific post,
-          paste its embed iframe here. See PLACEHOLDERS in the README.
-        */}
       </section>
+
+      {(social?.instagram || social?.facebook) && (
+        <section className={p.follow} aria-labelledby="follow-title">
+          <div className={p.followBg} aria-hidden="true">
+            <Image src={FOLLOW_PHOTO} alt="" fill sizes="100vw" />
+          </div>
+          <div className={`${h.wrap} ${p.followInner}`}>
+            <div>
+              <p className={h.kicker} style={{ color: "#cdebd7" }}>
+                Stay Connected
+              </p>
+              <h2 id="follow-title">
+                <span className={p.followScript}>See the work</span>
+                Follow NBUF-KC
+              </h2>
+              <p className={p.followText}>
+                See photos and updates from our events and organizing.
+              </p>
+            </div>
+            <div className={p.sbtns}>
+              {social?.instagram && (
+                <a
+                  className={p.sbtn}
+                  href={social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                  </svg>
+                  <span>
+                    Instagram<small>{handle(social.instagram)}</small>
+                  </span>
+                </a>
+              )}
+              {social?.facebook && (
+                <a
+                  className={p.sbtn}
+                  href={social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" />
+                  </svg>
+                  <span>
+                    Facebook<small>{handle(social.facebook, false)}</small>
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {homeRes.data.home.contactCta && (
+        <GetInvolvedBand
+          cta={homeRes.data.home.contactCta}
+          settings={settings}
+        />
+      )}
     </div>
   );
 }
