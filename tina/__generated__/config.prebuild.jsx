@@ -198,7 +198,11 @@ var config_default = defineConfig({
             name: "mission",
             label: "Mission Snapshot",
             fields: [
-              { type: "string", name: "kicker", label: "Small Label Above Heading" },
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
               { type: "rich-text", name: "body", label: "Body" },
               { type: "image", name: "image", label: "Photo" },
@@ -238,7 +242,11 @@ var config_default = defineConfig({
             name: "ourWork",
             label: "Our Work",
             fields: [
-              { type: "string", name: "kicker", label: "Small Label Above Heading" },
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
@@ -263,7 +271,11 @@ var config_default = defineConfig({
                     ui: { component: "textarea" }
                   },
                   { type: "image", name: "image", label: "Photo" },
-                  { type: "string", name: "imageAlt", label: "Photo Description" },
+                  {
+                    type: "string",
+                    name: "imageAlt",
+                    label: "Photo Description"
+                  },
                   { type: "string", name: "href", label: "Link (optional)" }
                 ]
               }
@@ -275,8 +287,16 @@ var config_default = defineConfig({
             label: "Upcoming Forum Block",
             description: "Date and location come from Site Settings.",
             fields: [
-              { type: "string", name: "kicker", label: "Small Label Above Heading" },
-              { type: "string", name: "scriptLine", label: "Script Accent Line" },
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line"
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
@@ -298,7 +318,11 @@ var config_default = defineConfig({
             label: "Latest Updates Heading",
             description: "The three newest Updates posts are shown automatically.",
             fields: [
-              { type: "string", name: "kicker", label: "Small Label Above Heading" },
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" }
             ]
           },
@@ -307,7 +331,11 @@ var config_default = defineConfig({
             name: "contactCta",
             label: "Contact / Social Call-to-Action",
             fields: [
-              { type: "string", name: "scriptLine", label: "Script Accent Line" },
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line"
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
