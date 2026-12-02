@@ -11,11 +11,15 @@ export const metadata: Metadata = {
 
 export default async function AboutPage() {
   const about = await client.queries.about({ relativePath: "index.json" });
+  const settings = await client.queries.siteSettings({
+    relativePath: "index.json",
+  });
   return (
     <AboutContent
       data={about.data}
       query={about.query}
       variables={about.variables}
+      settings={settings.data.siteSettings}
     />
   );
 }

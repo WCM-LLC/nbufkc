@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import client from "@/tina/__generated__/client";
-import { formatDate } from "@/lib/format";
-import { container } from "@/lib/ui";
+import UpdatesList from "@/components/updates-list";
+import PageBanner from "@/components/page-banner";
+import GetInvolvedBand from "@/components/get-involved-band";
+import { readTime } from "@/lib/read-time";
+import h from "@/components/home-content.module.css";
 
 export const metadata: Metadata = {
   title: "Updates",
@@ -12,58 +14,39 @@ export const metadata: Metadata = {
 };
 
 export default async function UpdatesPage() {
-  const res = await client.queries.updateConnection({ sort: "date" });
+  const [res, settingsRes, homeRes] = await Promise.all([
+    client.queries.updateConnection({ sort: "date" }),
+    client.queries.siteSettings({ relativePath: "index.json" }),
+    client.queries.home({ relativePath: "index.json" }),
+  ]);
+  const settings = settingsRes.data.siteSettings;
+  const banner = settings.updatesPage;
+
   const posts = (res.data.updateConnection.edges ?? [])
     .map((e) => e?.node)
     .filter((n): n is NonNullable<typeof n> => Boolean(n))
     .filter((n) => !n.draft)
-    .sort((a, b) => (a.date < b.date ? 1 : -1)); // newest first
+    .sort((a, b) => (a.date < b.date ? 1 : -1)) // newest first
+    .map((n) => ({
+      slug: n._sys.filename,
+      title: n.title,
+      date: n.date,
+      excerpt: n.excerpt ?? null,
+      coverImage: n.coverImage ?? null,
+      readTime: readTime(n.body),
+    }));
 
   return (
-    <div className={`${container} py-16`}>
-      <header className="max-w-2xl">
-        <h1 className="text-4xl font-extrabold text-brand-black">Updates</h1>
-        <p className="mt-3 text-lg text-neutral-700">
-          News, announcements, and reflections from NBUF-KC.
-        </p>
-      </header>
+    <div className={`${h.page} -mb-16`}>
+      <PageBanner banner={banner} crumb="Updates" fallbackHeading="Updates" />
 
-      {posts.length === 0 ? (
-        <p className="mt-10 rounded-xl border border-dashed border-neutral-300 bg-brand-cream p-8 text-center text-neutral-600">
-          No updates have been published yet. Check back soon.
-        </p>
-      ) : (
-        <ul className="mt-10 space-y-8">
-          {posts.map((post) => (
-            <li
-              key={post._sys.filename}
-              className="border-b border-neutral-200 pb-8"
-            >
-              <time className="text-sm text-neutral-500" dateTime={post.date}>
-                {formatDate(post.date)}
-              </time>
-              <h2 className="mt-1 text-2xl font-bold text-brand-black">
-                <Link
-                  href={`/updates/${post._sys.filename}`}
-                  className="hover:text-brand-green-dark hover:underline"
-                >
-                  {post.title}
-                </Link>
-              </h2>
-              {post.excerpt && (
-                <p className="mt-2 max-w-2xl text-neutral-700">
-                  {post.excerpt}
-                </p>
-              )}
-              <Link
-                href={`/updates/${post._sys.filename}`}
-                className="mt-3 inline-block font-semibold text-brand-green-dark hover:underline"
-              >
-                Read more →
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <UpdatesList posts={posts} settings={settings} />
+
+      {homeRes.data.home.contactCta && (
+        <GetInvolvedBand
+          cta={homeRes.data.home.contactCta}
+          settings={settings}
+        />
       )}
     </div>
   );

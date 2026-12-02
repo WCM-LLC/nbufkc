@@ -1,6 +1,27 @@
 // tina/config.ts
 import { defineConfig } from "tinacms";
 var branch = process.env.NEXT_PUBLIC_TINA_BRANCH || process.env.VERCEL_GIT_COMMIT_REF || process.env.HEAD || "main";
+var pageBanner = (name, label) => ({
+  type: "object",
+  name,
+  label,
+  description: "The photo banner at the top of this page. The dark fade is added automatically.",
+  fields: [
+    {
+      type: "string",
+      name: "scriptLine",
+      label: "Script Accent Line"
+    },
+    { type: "string", name: "heading", label: "Heading" },
+    {
+      type: "string",
+      name: "subheading",
+      label: "Subheading",
+      ui: { component: "textarea" }
+    },
+    { type: "image", name: "bannerImage", label: "Banner Photo" }
+  ]
+});
 var config_default = defineConfig({
   branch,
   // These read from env vars and are only required for live editing via Tina Cloud.
@@ -107,7 +128,11 @@ var config_default = defineConfig({
             name: "donationLink",
             label: "Donation Link (optional)",
             description: "Optional. If set, a 'Donate' button appears. Leave empty to hide it."
-          }
+          },
+          pageBanner("updatesPage", "Updates Page Banner"),
+          pageBanner("partnersPage", "Partners Page Banner"),
+          pageBanner("resourcesPage", "Resources Page Banner"),
+          pageBanner("contactPage", "Contact Page Banner")
         ]
       },
       // ───────────────────────────────────────────────────────────────
@@ -365,20 +390,60 @@ var config_default = defineConfig({
             name: "hero",
             label: "Hero",
             fields: [
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line",
+                description: "Short handwritten-style line above the heading, e.g. 'Our Story'. Leave empty to hide."
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
                 name: "subheading",
                 label: "Subheading",
                 ui: { component: "textarea" }
+              },
+              {
+                type: "object",
+                name: "images",
+                label: "Photo Banner (3 photos)",
+                description: "Order: 1 left \xB7 2 large center \xB7 3 right. On phones only the center photo shows. The dark fade is added automatically.",
+                list: true,
+                ui: { itemProps: (item) => ({ label: item?.alt || "Photo" }) },
+                fields: [
+                  { type: "image", name: "src", label: "Photo" },
+                  {
+                    type: "string",
+                    name: "alt",
+                    label: "Description (for screen readers)"
+                  }
+                ]
               }
+            ]
+          },
+          {
+            type: "object",
+            name: "facts",
+            label: "At-a-Glance Strip",
+            description: "Up to three short facts shown under the banner.",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item?.value || "Fact" }) },
+            fields: [
+              { type: "string", name: "value", label: "Big Text (e.g. 1980)" },
+              { type: "string", name: "label", label: "Small Label" }
             ]
           },
           {
             type: "object",
             name: "mission",
             label: "Mission",
+            description: "Shown in the red block, next to Vision.",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
               { type: "rich-text", name: "body", label: "Body" }
             ]
@@ -387,7 +452,13 @@ var config_default = defineConfig({
             type: "object",
             name: "vision",
             label: "Vision",
+            description: "Shown in the black block, next to Mission.",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
               { type: "rich-text", name: "body", label: "Body" }
             ]
@@ -397,8 +468,47 @@ var config_default = defineConfig({
             name: "history",
             label: "History",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
-              { type: "rich-text", name: "body", label: "Body" }
+              {
+                type: "string",
+                name: "accentWord",
+                label: "Accent Word",
+                description: "A word from the heading to show in red script, e.g. 'unity'. Leave empty for none."
+              },
+              { type: "rich-text", name: "body", label: "Body" },
+              {
+                type: "image",
+                name: "image",
+                label: "Photo",
+                description: "Shown in black and white with a red, black and green stripe, added automatically."
+              },
+              { type: "string", name: "imageAlt", label: "Photo Description" },
+              {
+                type: "object",
+                name: "timeline",
+                label: "Timeline",
+                list: true,
+                ui: {
+                  itemProps: (item) => ({
+                    label: [item?.year, item?.title].filter(Boolean).join(" \u2014 ") || "Milestone"
+                  })
+                },
+                fields: [
+                  { type: "string", name: "year", label: "Year (or 'Today')" },
+                  { type: "string", name: "title", label: "Title" },
+                  {
+                    type: "string",
+                    name: "description",
+                    label: "Description",
+                    ui: { component: "textarea" }
+                  }
+                ]
+              }
             ]
           },
           {
@@ -406,6 +516,11 @@ var config_default = defineConfig({
             name: "whatWeDo",
             label: "What We Do",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
               { type: "string", name: "heading", label: "Heading" },
               { type: "rich-text", name: "body", label: "Body" },
               {
@@ -421,8 +536,36 @@ var config_default = defineConfig({
                     name: "description",
                     label: "Description",
                     ui: { component: "textarea" }
-                  }
+                  },
+                  {
+                    type: "image",
+                    name: "image",
+                    label: "Photo (optional)",
+                    description: "Without a photo, the card shows a red, black and green pattern."
+                  },
+                  { type: "string", name: "href", label: "Link (optional)" },
+                  { type: "string", name: "linkLabel", label: "Link Label" }
                 ]
+              }
+            ]
+          },
+          {
+            type: "object",
+            name: "leadershipIntro",
+            label: "Leadership Heading",
+            description: "The Leadership section only appears once at least one leader is added below.",
+            fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading"
+              },
+              { type: "string", name: "heading", label: "Heading" },
+              {
+                type: "string",
+                name: "intro",
+                label: "Intro",
+                ui: { component: "textarea" }
               }
             ]
           },
@@ -440,6 +583,26 @@ var config_default = defineConfig({
                 type: "string",
                 name: "bio",
                 label: "Short Bio",
+                ui: { component: "textarea" }
+              }
+            ]
+          },
+          {
+            type: "object",
+            name: "contactCta",
+            label: "Get Involved Band",
+            description: "The black band with circles at the bottom of the page. Social links come from Site Settings.",
+            fields: [
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line"
+              },
+              { type: "string", name: "heading", label: "Heading" },
+              {
+                type: "string",
+                name: "body",
+                label: "Body",
                 ui: { component: "textarea" }
               }
             ]
@@ -473,6 +636,12 @@ var config_default = defineConfig({
             name: "blurb",
             label: "Short Description",
             ui: { component: "textarea" }
+          },
+          {
+            type: "image",
+            name: "logo",
+            label: "Logo (optional)",
+            description: "Without a logo, the card shows a colored circle with the partner's first letter."
           },
           { type: "string", name: "url", label: "Website URL" },
           {

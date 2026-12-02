@@ -6,6 +6,7 @@ import { useTina, tinaField } from "tinacms/dist/react";
 import type { HomeQuery, SiteSettingsQuery } from "@/tina/__generated__/types";
 import RichText from "@/components/rich-text";
 import { formatDate } from "@/lib/format";
+import GetInvolvedBand from "@/components/get-involved-band";
 import s from "./home-content.module.css";
 
 type UpdateLink = {
@@ -529,83 +530,7 @@ export default function HomeContent(props: Props) {
 
       {/* ───────── GET INVOLVED ───────── */}
       {home.contactCta && (
-        <section className={s.involve}>
-          <svg
-            className={`${s.rings} ${s.ringsLeft}`}
-            viewBox="0 0 300 220"
-            aria-hidden="true"
-            fill="none"
-            stroke="#1F6B3A"
-            strokeWidth="9"
-          >
-            <circle cx="50" cy="50" r="26" />
-            <circle cx="130" cy="50" r="26" />
-            <circle cx="90" cy="120" r="26" />
-            <circle cx="170" cy="120" r="26" />
-            <circle cx="50" cy="190" r="26" />
-          </svg>
-          <svg
-            className={`${s.rings} ${s.ringsRight}`}
-            viewBox="0 0 300 220"
-            aria-hidden="true"
-            fill="none"
-            stroke="#B3261E"
-            strokeWidth="9"
-          >
-            <circle cx="250" cy="30" r="26" />
-            <circle cx="170" cy="100" r="26" />
-            <circle cx="250" cy="110" r="26" />
-            <circle cx="210" cy="180" r="26" />
-          </svg>
-          <div className={s.wrap}>
-            <h2>
-              {home.contactCta.scriptLine && (
-                <span
-                  className={s.involveScript}
-                  data-tina-field={tinaField(home.contactCta, "scriptLine")}
-                >
-                  {home.contactCta.scriptLine}
-                </span>
-              )}
-              <span data-tina-field={tinaField(home.contactCta, "heading")}>
-                {home.contactCta.heading}
-              </span>
-            </h2>
-            {home.contactCta.body && (
-              <p
-                className={s.involveBody}
-                data-tina-field={tinaField(home.contactCta, "body")}
-              >
-                {home.contactCta.body}
-              </p>
-            )}
-            <div className={s.ctas}>
-              <Link href="/contact" className={`${s.btn} ${s.btnRed}`}>
-                Contact Us
-              </Link>
-              {settings.social?.facebook && (
-                <a
-                  href={settings.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${s.btn} ${s.btnLight}`}
-                >
-                  Facebook
-                </a>
-              )}
-              {settings.social?.instagram && (
-                <a
-                  href={settings.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${s.btn} ${s.btnLight}`}
-                >
-                  Instagram
-                </a>
-              )}
-            </div>
-          </div>
-        </section>
+        <GetInvolvedBand cta={home.contactCta} settings={settings} />
       )}
     </div>
   );
