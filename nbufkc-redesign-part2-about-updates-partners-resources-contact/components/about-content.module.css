@@ -1,0 +1,474 @@
+/*
+  About page design. Shares buttons, labels and the Get Involved band with
+  home-content.module.css. Photo effects (banner fade, black-and-white history
+  photo, card fades) are applied here, so staff can swap photos in /admin.
+*/
+
+/* ───────── Photo banner ───────── */
+.banner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  height: 440px;
+  background: var(--color-nbuf-black);
+}
+.cell {
+  position: relative;
+  overflow: hidden;
+}
+.cell img {
+  object-fit: cover;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 15, 0.25) 0%,
+    rgba(20, 18, 15, 0.55) 45%,
+    rgba(20, 18, 15, 0.85) 100%
+  );
+  pointer-events: none;
+}
+.bannerCopy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 52px;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+  padding: 0 24px;
+}
+.crumb {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e9e2d4;
+  margin: 0 0 18px;
+}
+.crumb a {
+  color: #e9e2d4;
+  text-decoration: none;
+}
+.crumb a:hover {
+  color: var(--color-nbuf-green-accent);
+}
+.bannerTitle {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(32px, 4.6vw, 60px);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  margin: 0;
+}
+.bannerScript {
+  display: block;
+  font-family: var(--font-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.2em;
+  color: var(--color-nbuf-green-accent);
+  margin-bottom: -4px;
+  text-shadow: none;
+}
+.bannerSub {
+  max-width: 640px;
+  margin: 16px auto 0;
+  font-size: 18px;
+  color: #f2ece0;
+}
+
+/* ───────── At-a-glance strip ───────── */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid #e7dfd1;
+  background: var(--color-nbuf-paper);
+}
+.fact {
+  padding: 30px 20px;
+  text-align: center;
+  border-right: 1px solid #e7dfd1;
+}
+.fact:last-child {
+  border-right: 0;
+}
+.factValue {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--color-nbuf-red);
+}
+.factLabel {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-nbuf-mute);
+}
+
+/* ───────── Mission + Vision ───────── */
+.mv {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.mvBlock {
+  padding: 96px clamp(28px, 6vw, 88px);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.mvRed {
+  background: var(--color-nbuf-red);
+}
+.mvBlack {
+  background: var(--color-nbuf-black);
+}
+.mvKicker {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+  color: #f6dcd8;
+}
+.mvBlack .mvKicker {
+  color: var(--color-nbuf-green-accent);
+}
+.mvHeading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+}
+.statement {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.3vw, 30px);
+  line-height: 1.35;
+  max-width: 520px;
+}
+/* The rich-text body renders inside .statement; keep its paragraphs large and white */
+.statement p {
+  margin: 0 0 14px;
+  color: #fff;
+}
+.quoteMark {
+  position: absolute;
+  right: 28px;
+  top: 20px;
+  font-family: var(--font-serif);
+  font-size: 180px;
+  line-height: 1;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* ───────── History ───────── */
+.history {
+  padding: 110px 0;
+  background: var(--color-nbuf-paper);
+}
+.hist {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+.histPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #e7dfd1;
+}
+.histPhoto img {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05) sepia(0.15);
+}
+.histPhoto::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    var(--color-nbuf-red) 0 33.3%,
+    var(--color-nbuf-black) 33.3% 66.6%,
+    var(--color-nbuf-green) 66.6%
+  );
+}
+.histHeading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.12;
+  margin: 0 0 18px;
+}
+.accent {
+  font-family: var(--font-script);
+  color: var(--color-nbuf-red);
+  font-size: 1.15em;
+}
+.histBody {
+  color: var(--color-nbuf-mute);
+  margin: 0 0 40px;
+}
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid #e0d6c4;
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 30px 34px;
+}
+.timeline li:last-child {
+  padding-bottom: 0;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-nbuf-paper);
+  border: 3px solid var(--color-nbuf-red);
+}
+.timeline li:nth-child(3n + 2)::before {
+  border-color: var(--color-nbuf-black);
+}
+.timeline li:nth-child(3n + 3)::before {
+  border-color: var(--color-nbuf-green);
+}
+.year {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-nbuf-red);
+}
+.timeline h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 4px 0 6px;
+}
+.timeline p {
+  margin: 0;
+  color: var(--color-nbuf-mute);
+  font-size: 15px;
+}
+
+/* ───────── What We Do ───────── */
+.wwd {
+  padding: 110px 0;
+  background: var(--color-nbuf-cream);
+}
+.wwdHead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 52px;
+}
+.wwdIntro {
+  color: var(--color-nbuf-mute);
+}
+.programs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+.program {
+  background: #fff;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 240px;
+}
+.programImg {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-nbuf-black);
+  /* Pattern shown when a program has no photo */
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 22px, rgba(108, 192, 138, 0.35) 22px 24px),
+    repeating-linear-gradient(-45deg, transparent 0 22px, rgba(179, 38, 30, 0.45) 22px 24px);
+}
+.programImg img {
+  object-fit: cover;
+  object-position: 20% 30%;
+}
+.programImg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.5));
+}
+.num {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  z-index: 2;
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 1;
+  color: #fff;
+}
+.programBody {
+  padding: 30px 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.programBody h3 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.programBody p {
+  margin: 0;
+  color: var(--color-nbuf-mute);
+  font-size: 15px;
+}
+.programLink {
+  margin-top: auto;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-nbuf-green);
+}
+
+/* ───────── Leadership ───────── */
+.leaders {
+  padding: 110px 0;
+  background: var(--color-nbuf-paper);
+  text-align: center;
+}
+.leadersIntro {
+  max-width: 600px;
+  margin: 16px auto 0;
+  color: var(--color-nbuf-mute);
+}
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 52px;
+}
+.face {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  max-width: 220px;
+  margin: 0 auto 20px;
+  background: var(--color-nbuf-cream);
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 2px var(--color-nbuf-red);
+}
+.face img {
+  object-fit: cover;
+}
+.person:nth-child(3n + 2) .face {
+  box-shadow: 0 0 0 2px var(--color-nbuf-black);
+}
+.person:nth-child(3n + 3) .face {
+  box-shadow: 0 0 0 2px var(--color-nbuf-green);
+}
+.person h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 24px;
+  margin: 0;
+}
+.role {
+  margin: 4px 0 10px;
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-nbuf-red);
+}
+.bio {
+  margin: 0 auto;
+  max-width: 300px;
+  color: var(--color-nbuf-mute);
+  font-size: 15px;
+}
+
+/* ───────── Responsive ───────── */
+@media (max-width: 1000px) {
+  .banner {
+    grid-template-columns: 1fr;
+    height: 420px;
+  }
+  .side {
+    display: none;
+  }
+  .mv,
+  .hist,
+  .wwdHead,
+  .programs {
+    grid-template-columns: 1fr;
+  }
+  .hist {
+    gap: 40px;
+  }
+  .histPhoto {
+    aspect-ratio: 16 / 10;
+  }
+  .people {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+  .fact {
+    border-right: 0;
+    border-bottom: 1px solid #e7dfd1;
+    padding: 18px 16px;
+  }
+  .factValue {
+    font-size: 30px;
+  }
+  .program {
+    grid-template-columns: 1fr;
+  }
+  .programImg {
+    aspect-ratio: 16 / 9;
+  }
+  .people {
+    grid-template-columns: 1fr;
+  }
+  .mvBlock {
+    padding: 72px 24px;
+  }
+}
