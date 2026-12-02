@@ -1,0 +1,43 @@
+{
+  "orgName": "National Black United Front – Kansas City",
+  "tagline": "Building Black Unity and Self-Determination in Kansas City",
+  "logo": "",
+  "address": {
+    "line1": "7714 Prospect Ave.",
+    "line2": "Kansas City, MO [ZIP — PLACEHOLDER]",
+    "mapEmbedUrl": ""
+  },
+  "email": "[EMAIL — PLACEHOLDER]",
+  "phone": "[PHONE — PLACEHOLDER]",
+  "hours": "[HOURS — PLACEHOLDER]",
+  "nextForumDate": "[NEXT FORUM DATE — PLACEHOLDER]",
+  "social": {
+    "facebook": "https://facebook.com/NBUFKC",
+    "instagram": "https://instagram.com/nationalblackunitedfront_kc"
+  },
+  "donationLink": "",
+  "updatesPage": {
+    "scriptLine": "From the Front",
+    "heading": "Updates",
+    "subheading": "News, announcements, and reflections from NBUF-KC.",
+    "bannerImage": "https://images.pexels.com/photos/33763179/pexels-photo-33763179.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  "partnersPage": {
+    "scriptLine": "In Community",
+    "heading": "Our Partners",
+    "subheading": "We organize in community with others. These are organizations we work alongside.",
+    "bannerImage": "https://images.pexels.com/photos/10375895/pexels-photo-10375895.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  "resourcesPage": {
+    "scriptLine": "Learn & Share",
+    "heading": "Resources",
+    "subheading": "Documents, flyers, and materials from NBUF-KC. Follow us on social media for the latest.",
+    "bannerImage": "https://images.pexels.com/photos/34348420/pexels-photo-34348420.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  "contactPage": {
+    "scriptLine": "Let's Connect",
+    "heading": "Contact Us",
+    "subheading": "Questions, ideas, or want to get involved? Send us a message or visit us in person.",
+    "bannerImage": "https://images.pexels.com/photos/5727776/pexels-photo-5727776.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  }
+}

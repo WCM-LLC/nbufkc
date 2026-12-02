@@ -8,7 +8,7 @@ type Settings = SiteSettingsQuery["siteSettings"];
 export default function SiteFooter({ settings }: { settings: Settings }) {
   const year = 2026; // build-time constant; update yearly or wire to a date util
   return (
-    <footer className="mt-16 bg-brand-black text-neutral-200">
+    <footer className="mt-16 border-t-[14px] border-nbuf-green bg-nbuf-black text-[#bdb4a5]">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
           <h2 className="font-heading text-lg font-bold text-white">
@@ -20,7 +20,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
 
         <div>
-          <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-gold-light">
+          <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-nbuf-green-accent">
             Visit / Contact
           </h3>
           <address className="mt-3 space-y-1 text-sm not-italic text-neutral-300">
@@ -78,7 +78,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
               href={settings.donationLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-block rounded-full bg-brand-gold px-5 py-2 text-sm font-bold text-brand-black hover:bg-brand-gold-light"
+              className="mt-4 inline-block bg-nbuf-red px-5 py-2 text-sm font-bold uppercase tracking-[0.12em] text-white hover:bg-nbuf-red-dark"
             >
               Donate
             </a>
@@ -86,7 +86,7 @@ export default function SiteFooter({ settings }: { settings: Settings }) {
         </div>
 
         <div>
-          <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-gold-light">
+          <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-nbuf-green-accent">
             Explore
           </h3>
           <ul className="mt-3 space-y-1 text-sm">

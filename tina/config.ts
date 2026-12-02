@@ -166,9 +166,44 @@ export default defineConfig({
                 label: "Secondary Button Link",
               },
               {
-                type: "image",
-                name: "image",
-                label: "Hero Image (optional) [PHOTO NEEDED]",
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line",
+                description:
+                  "Short handwritten-style line above the heading, e.g. 'Unity & Power'. Leave empty to hide.",
+              },
+              {
+                type: "object",
+                name: "images",
+                label: "Photo Banner (6 photos)",
+                description:
+                  "Order: 1 left top · 2 left bottom · 3 large center left · 4 large center right · 5 right top · 6 right bottom. The dark fade behind the heading is added automatically.",
+                list: true,
+                ui: {
+                  itemProps: (item) => ({ label: item?.alt || "Photo" }),
+                },
+                fields: [
+                  { type: "image", name: "src", label: "Photo" },
+                  {
+                    type: "string",
+                    name: "alt",
+                    label: "Description (for screen readers)",
+                  },
+                ],
+              },
+              {
+                type: "string",
+                name: "badgeText",
+                label: "Circle Badge Text",
+                description:
+                  "Text around the spinning badge. Leave empty to hide the badge.",
+              },
+              {
+                type: "string",
+                name: "stripText",
+                label: "Info Strip (under the banner)",
+                description:
+                  "One short line, e.g. 'Liberation Forum · Monthly · Free & open to the public'.",
               },
             ],
           },
@@ -177,8 +212,17 @@ export default defineConfig({
             name: "mission",
             label: "Mission Snapshot",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading",
+              },
               { type: "string", name: "heading", label: "Heading" },
               { type: "rich-text", name: "body", label: "Body" },
+              { type: "image", name: "image", label: "Photo" },
+              { type: "string", name: "imageAlt", label: "Photo Description" },
+              { type: "string", name: "buttonLabel", label: "Button Label" },
+              { type: "string", name: "buttonHref", label: "Button Link" },
             ],
           },
           {
@@ -199,6 +243,12 @@ export default defineConfig({
               },
               { type: "string", name: "href", label: "Link" },
               { type: "string", name: "ctaLabel", label: "Link Label" },
+              {
+                type: "string",
+                name: "icon",
+                label: "Icon",
+                options: ["calendar", "book", "handshake"],
+              },
             ],
           },
           {
@@ -206,6 +256,11 @@ export default defineConfig({
             name: "ourWork",
             label: "Our Work",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading",
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
@@ -229,6 +284,13 @@ export default defineConfig({
                     label: "Description",
                     ui: { component: "textarea" },
                   },
+                  { type: "image", name: "image", label: "Photo" },
+                  {
+                    type: "string",
+                    name: "imageAlt",
+                    label: "Photo Description",
+                  },
+                  { type: "string", name: "href", label: "Link (optional)" },
                 ],
               },
             ],
@@ -237,7 +299,18 @@ export default defineConfig({
             type: "object",
             name: "upcomingForum",
             label: "Upcoming Forum Block",
+            description: "Date and location come from Site Settings.",
             fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading",
+              },
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line",
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",
@@ -245,6 +318,28 @@ export default defineConfig({
                 label: "Body",
                 ui: { component: "textarea" },
               },
+              {
+                type: "image",
+                name: "backgroundImage",
+                label: "Background Photo",
+                description:
+                  "Shown in black and white with a red tint, added automatically.",
+              },
+            ],
+          },
+          {
+            type: "object",
+            name: "latestUpdates",
+            label: "Latest Updates Heading",
+            description:
+              "The three newest Updates posts are shown automatically.",
+            fields: [
+              {
+                type: "string",
+                name: "kicker",
+                label: "Small Label Above Heading",
+              },
+              { type: "string", name: "heading", label: "Heading" },
             ],
           },
           {
@@ -252,6 +347,11 @@ export default defineConfig({
             name: "contactCta",
             label: "Contact / Social Call-to-Action",
             fields: [
+              {
+                type: "string",
+                name: "scriptLine",
+                label: "Script Accent Line",
+              },
               { type: "string", name: "heading", label: "Heading" },
               {
                 type: "string",

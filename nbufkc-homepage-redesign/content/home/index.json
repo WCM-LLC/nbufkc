@@ -1,0 +1,115 @@
+{
+  "hero": {
+    "scriptLine": "Unity & Power",
+    "heading": "Building Black Unity & Self-Determination",
+    "subheading": "The National Black United Front – Kansas City organizes for self-determination, liberation, and power for African people in Kansas City and across the diaspora.",
+    "primaryCtaLabel": "Join Our Forum",
+    "primaryCtaHref": "/contact",
+    "secondaryCtaLabel": "Learn More",
+    "secondaryCtaHref": "/about",
+    "images": [
+      {
+        "src": "https://images.pexels.com/photos/14909901/pexels-photo-14909901.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "alt": "Portrait of an elder"
+      },
+      {
+        "src": "https://images.pexels.com/photos/5727776/pexels-photo-5727776.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "alt": "An African American family outdoors"
+      },
+      {
+        "src": "https://images.pexels.com/photos/19039168/pexels-photo-19039168.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        "alt": "Portrait of a Black man"
+      },
+      {
+        "src": "https://images.pexels.com/photos/6190661/pexels-photo-6190661.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        "alt": "Portrait of a Black woman wearing a head wrap"
+      },
+      {
+        "src": "https://images.pexels.com/photos/34162532/pexels-photo-34162532.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "alt": "Woman in a traditional head wrap"
+      },
+      {
+        "src": "https://images.pexels.com/photos/18660553/pexels-photo-18660553.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "alt": "Smiling man wearing a hat"
+      }
+    ],
+    "badgeText": "UNITY • LIBERATION • POWER • NBUF KC •",
+    "stripText": "Liberation Forum · Monthly · Free & open to the public · 7714 Prospect Ave."
+  },
+  "mission": {
+    "kicker": "Our Mission",
+    "heading": "Organizing for a free and united people.",
+    "body": "[MISSION STATEMENT — PLACEHOLDER. Replace with NBUF-KC's official mission wording.] NBUF-KC is a chapter of the National Black United Front, a Pan-African organization founded in 1980, working toward self-determination, liberation, and power for African people in the United States and throughout the diaspora.\n",
+    "image": "https://images.pexels.com/photos/33636663/pexels-photo-33636663.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "imageAlt": "Community members gathered together at an indoor event",
+    "buttonLabel": "About NBUF-KC",
+    "buttonHref": "/about"
+  },
+  "actionCards": [
+    {
+      "title": "Attend a Forum",
+      "description": "Our monthly Liberation Forum is free and open to the public. Come learn, connect, and organize.",
+      "href": "/contact",
+      "ctaLabel": "Get details",
+      "icon": "calendar"
+    },
+    {
+      "title": "Explore Resources",
+      "description": "Read and download documents, flyers, and materials from NBUF-KC.",
+      "href": "/resources",
+      "ctaLabel": "Browse resources",
+      "icon": "book"
+    },
+    {
+      "title": "Meet Our Partners",
+      "description": "We work alongside organizations across Kansas City and beyond.",
+      "href": "/partners",
+      "ctaLabel": "See partners",
+      "icon": "handshake"
+    }
+  ],
+  "ourWork": {
+    "kicker": "Our Work",
+    "heading": "Where we focus",
+    "intro": "[OUR WORK INTRO — PLACEHOLDER. Briefly describe NBUF-KC's focus areas.]",
+    "focusAreas": [
+      {
+        "title": "Self-Determination",
+        "description": "[PLACEHOLDER — one line]",
+        "image": "https://images.pexels.com/photos/10375895/pexels-photo-10375895.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "imageAlt": "Two Black business owners at their shop window",
+        "href": "/about"
+      },
+      {
+        "title": "Liberation",
+        "description": "[PLACEHOLDER — one line]",
+        "image": "https://images.pexels.com/photos/34348420/pexels-photo-34348420.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "imageAlt": "Children raising their hands outdoors",
+        "href": "/about"
+      },
+      {
+        "title": "Community Power",
+        "description": "[PLACEHOLDER — one line]",
+        "image": "https://images.pexels.com/photos/33763179/pexels-photo-33763179.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "imageAlt": "A community gathered together in sunlight",
+        "href": "/about"
+      }
+    ]
+  },
+  "upcomingForum": {
+    "kicker": "Every Month · Free",
+    "scriptLine": "Come learn with us",
+    "heading": "Upcoming Liberation Forum",
+    "body": "Our monthly Liberation Forum is free and open to the public. Everyone is welcome.",
+    "backgroundImage": "https://images.pexels.com/photos/18824541/pexels-photo-18824541.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  "latestUpdates": {
+    "kicker": "Latest Updates",
+    "heading": "News from NBUF-KC"
+  },
+  "contactCta": {
+    "scriptLine": "Stand with us",
+    "heading": "Get Involved",
+    "body": "Have a question or want to get involved? Reach out or follow us on social media."
+  }
+}
